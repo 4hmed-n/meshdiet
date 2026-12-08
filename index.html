@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>meshdiet — glTF inspector and optimizer</title>
+  </head>
+  <body>
+    <div id="app">
+      <h1>meshdiet</h1>
+      <p class="tagline">Inspect and optimize glTF/GLB files. Everything runs client-side.</p>
+
+      <div class="dropzone" id="dropzone">
+        <p>Drop a .glb file here or click to browse</p>
+        <input type="file" id="file-input" accept=".glb,.gltf" hidden />
+      </div>
+
+      <div id="report" style="display: none;">
+        <h2>Report</h2>
+        <pre id="report-content"></pre>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

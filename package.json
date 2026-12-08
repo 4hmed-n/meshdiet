@@ -1,0 +1,36 @@
+{
+  "name": "meshdiet",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Browser tool that inspects and optimizes glTF/GLB files, entirely client-side.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "fixtures": "node scripts/make-fixtures.mjs",
+    "fixtures:check": "node scripts/make-fixtures.mjs --check",
+    "fetch-samples": "node scripts/fetch-samples.mjs",
+    "bench": "node scripts/bench-samples.mjs"
+  },
+  "dependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "meshoptimizer": "^0.25.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0",
+    "@types/node": "^24.0.0",
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^4.0.0"
+  }
+}
