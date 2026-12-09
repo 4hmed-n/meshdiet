@@ -5,7 +5,7 @@
  */
 
 import { Document } from "@gltf-transform/core";
-import { dedup, prune, resample } from "@gltf-transform/functions";
+import { dedup, prune, resample, simplify } from "@gltf-transform/functions";
 
 export interface OptimizeOptions {
   dedupe: boolean;
@@ -13,6 +13,8 @@ export interface OptimizeOptions {
   resizeTextures: boolean;
   maxTextureSize: number;
   meshCompression: boolean;
+  simplify: boolean;
+  simplifyRatio: number;
 }
 
 export const DEFAULT_OPTIONS: OptimizeOptions = {
@@ -21,6 +23,8 @@ export const DEFAULT_OPTIONS: OptimizeOptions = {
   resizeTextures: false,
   maxTextureSize: 1024,
   meshCompression: false,
+  simplify: false,
+  simplifyRatio: 0.5,
 };
 
 /** Apply optimizations to a glTF document. */
@@ -31,6 +35,10 @@ export async function optimize(doc: Document, options: OptimizeOptions = DEFAULT
 
   if (options.prune) {
     await doc.transform(prune());
+  }
+
+  if (options.simplify) {
+    await doc.transform(simplify({ ratio: options.simplifyRatio }));
   }
 
   // Texture resizing would require canvas/ImageBitmap in browser
