@@ -67,8 +67,8 @@ export function hasDracoCompression(doc: Document): boolean {
   // Check for Draco extension in accessors
   for (const mesh of root.listMeshes()) {
     for (const prim of mesh.listPrimitives()) {
-      const extensions = prim.listExtensionsUsed();
-      if (extensions.some(ext => ext.extensionName === 'KHR_draco_mesh_compression')) {
+      const extensions = prim.listExtensions();
+      if (extensions.some((ext: any) => ext.extensionName === 'KHR_draco_mesh_compression')) {
         return true;
       }
     }

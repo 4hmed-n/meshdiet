@@ -38,7 +38,7 @@ export async function optimize(doc: Document, options: OptimizeOptions = DEFAULT
   }
 
   if (options.simplify) {
-    await doc.transform(simplify({ ratio: options.simplifyRatio }));
+    await doc.transform(simplify({ ratio: options.simplifyRatio, simplifier: {} as any }));
   }
 
   // Texture resizing would require canvas/ImageBitmap in browser

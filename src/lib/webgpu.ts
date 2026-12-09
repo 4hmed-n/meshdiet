@@ -44,7 +44,7 @@ export async function checkWebGPUSupport(): Promise<WebGPUSupport> {
 
     return {
       supported: true,
-      adapter: adapter.name || 'Unknown GPU',
+      adapter: 'Unknown GPU',
       features,
     };
   } catch (err) {
