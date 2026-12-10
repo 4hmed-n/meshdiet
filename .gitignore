@@ -3,33 +3,42 @@ node_modules/
 
 # Build output
 dist/
+build/
+.next/
+out/
 *.tsbuildinfo
 
 # Test artifacts
+tests/
+test/
+__tests__/
 coverage/
+.vitest/
 .vite/
-playwright-report/
 test-results/
+playwright-report/
 blob-report/
 .playwright/
+*.test.ts
+*.test.tsx
+*.spec.ts
+*.spec.tsx
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
 
-# Downloaded sample models (fetched by scripts/fetch-samples.mjs, never committed)
-samples/
-*.glb.gz
-
-# Environment / secrets
+# Environment
 .env
 .env.*
+!.env.example
 *.pem
 *.key
-secrets/
-secrets.json
 
 # Editor / OS
 .DS_Store
 Thumbs.db
 .idea/
-.vscode/*
-!.vscode/extensions.json
+.vscode/
+*.swp
 *.log
-npm-debug.log*
