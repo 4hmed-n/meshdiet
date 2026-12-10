@@ -15,8 +15,27 @@
         <input type="file" id="file-input" accept=".glb,.gltf" hidden />
       </div>
 
+      <div class="stats-grid" id="stats" style="display: none;">
+        <div class="stat-box">
+          <div class="stat-value" id="stat-triangles">0</div>
+          <div class="stat-label">Triangles</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="stat-drawcalls">0</div>
+          <div class="stat-label">Draw Calls</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="stat-textures">0</div>
+          <div class="stat-label">Textures</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="stat-bytes">0</div>
+          <div class="stat-label">Bytes</div>
+        </div>
+      </div>
+
       <div id="report" style="display: none;">
-        <h2>Report</h2>
+        <h2>Mesh Report</h2>
         <pre id="report-content"></pre>
       </div>
     </div>
